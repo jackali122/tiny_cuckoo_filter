@@ -69,3 +69,10 @@ use a set.
 
 Items may be `bytes`, `str`, or any object with a stable `repr`; the repr is
 encoded as UTF-8 before hashing.
+
+## Design notes
+
+The window stores values eagerly rather than keeping running aggregates. Running
+sums drift with floating point over long streams, and recomputing from a small
+buffer is cheap enough that the drift is not worth the speed.
+
